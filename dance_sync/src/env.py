@@ -32,6 +32,8 @@ def load_api_key(start: Path) -> tuple[str, str]:
     An already-exported ``VLMRUN_API_KEY`` wins over the `.env` file, so a
     one-off override does not require editing anything.
     """
+    if os.getenv("OPENROUTER_LOCAL") == "1":
+        raise RuntimeError("Free chat routing cannot run VLM pose or segmentation inference.")
     preset = os.getenv("VLMRUN_API_KEY")
     if preset:
         return preset, "environment"
